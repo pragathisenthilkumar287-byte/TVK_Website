@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVK | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="login-section" class="box">
+            <h2>Login</h2>
+            <div id="msg" style="margin-bottom: 20px; font-weight: bold; text-align: center;"></div>
+            
+            <div class="input-group">
+                <input id="username" type="text" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input id="password" type="password" placeholder="Password" required>
+            </div>
+            <button onclick="login()">Access Portal</button>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                Don't have an account? <a href="register.html" style="color: var(--primary);">Register here</a>
+            </p>
+            <p style="text-align: center; margin-top: 10px;">
+                <a href="index.html" style="color: white; font-size: 0.9rem;">← Back to Home</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const msgEl = document.getElementById("msg");
+            msgEl.innerText = "Connecting...";
+            msgEl.style.color = "var(--primary)";
+
+            const data = {
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            };
+
+            fetch("http://127.0.0.1:5000/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.user) {
+                    msgEl.innerText = "Login Successful! Redirecting...";
+                    msgEl.style.color = "var(--primary)";
+                    
+                    // Store user and token data
+                    localStorage.setItem("user", JSON.stringify(data.user));
+                    localStorage.setItem("token", data.token);
+                    
+                    // Redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = "dashboard.html";
+                    }, 1000);
+                } else {
+                    msgEl.innerText = "Error: " + (data.error || "Login Failed");
+                    msgEl.style.color = "red";
+                }
+            })
+            .catch(err => {
+                console.log(err);
+                msgEl.innerText = "Connection failed to Backend!";
+                msgEl.style.color = "red";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS tvk_db;
+
+USE tvk_db;
+
+CREATE TABLE IF NOT EXISTS user (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    username VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    flag VARCHAR(255)
+);

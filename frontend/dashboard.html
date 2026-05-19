@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVK | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="welcome-section" style="background: linear-gradient(135deg, rgba(255, 140, 0, 0.8), rgba(255, 215, 0, 0.8)), url('img.jpg'); background-size: cover; background-position: center;">
+        <div class="dashboard-card">
+            <h1>TVK</h1>
+            <h3 style="color: var(--accent-yellow);">Tamilaga Vettri Kazhagam</h3>
+            
+            <div style="margin: 40px 0;">
+                <h2 style="color: white; text-transform: none;">Welcome, <span id="user-name" style="color: var(--primary);">User</span>!</h2>
+                <p>Status: Authenticated ✅</p>
+                
+                <div class="flag-box" id="flag-display">
+                    Flag: [FETCHING...]
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        // Protect the page
+        const token = localStorage.getItem("token");
+        const userData = localStorage.getItem("user");
+
+        if (!token || !userData) {
+            logout();
+        } else {
+            const user = JSON.parse(userData);
+            document.getElementById("user-name").innerText = user.name;
+            
+            // Fetch secure data using JWT
+            fetch("http://127.0.0.1:5000/api/dashboard", {
+                method: "GET",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            })
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error("Unauthorized");
+                }
+                return res.json();
+            })
+            .then(data => {
+                document.getElementById("flag-display").innerText = `Flag: ${data.flag}`;
+            })
+            .catch(err => {
+                console.error("Session verification failed:", err);
+                logout();
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem("user");
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

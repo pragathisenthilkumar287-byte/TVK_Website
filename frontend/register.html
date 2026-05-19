@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TVK | Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h2>Register</h2>
+            <div class="input-group">
+                <input id="name" type="text" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <input id="username" type="text" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <input id="password" type="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <input id="flag" type="text" placeholder="Security Flag" required>
+            </div>
+            <button onclick="register()">Create Account</button>
+            <p style="text-align: center; margin-top: 20px;">
+                Already have an account? <a href="login.html" style="color: var(--primary);">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function register() {
+            const data = {
+                name: document.getElementById("name").value,
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value,
+                flag: document.getElementById("flag").value
+            };
+
+            fetch("http://127.0.0.1:5000/api/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    alert("Error: " + data.error);
+                } else {
+                    alert("Success: " + data.message);
+                    window.location.href = "login.html";
+                }
+            })
+            .catch(err => {
+                console.log(err);
+                alert("Connection failed to Backend!");
+            });
+        }
+    </script>
+</body>
+</html>

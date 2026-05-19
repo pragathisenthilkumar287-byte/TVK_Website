@@ -1,0 +1,128 @@
+openapi: 3.0.0
+info:
+  title: TVK API
+  description: RESTful API for TVK Website Login and Registration
+  version: 1.0.0
+servers:
+  - url: /api
+    description: Local API server
+paths:
+  /login.php:
+    post:
+      summary: User Login
+      description: Authenticates a user and starts a session.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: anonymous
+                password:
+                  type: string
+                  example: anonymous
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - username
+                - password
+              properties:
+                username:
+                  type: string
+                  example: anonymous
+                password:
+                  type: string
+                  example: anonymous
+      responses:
+        '200':
+          description: Successful login
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Login successful
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      name:
+                        type: string
+        '401':
+          description: Unauthorized
+        '404':
+          description: User not found
+        '405':
+          description: Method not allowed
+  /register.php:
+    post:
+      summary: User Registration
+      description: Registers a new user.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - username
+                - password
+                - flag
+              properties:
+                name:
+                  type: string
+                  example: John Doe
+                username:
+                  type: string
+                  example: anonymous
+                password:
+                  type: string
+                  example: anonymous
+                flag:
+                  type: string
+                  example: cat10flag07txt06htb
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required:
+                - name
+                - username
+                - password
+                - flag
+              properties:
+                name:
+                  type: string
+                  example: John Doe
+                username:
+                  type: string
+                  example: anonymous
+                password:
+                  type: string
+                  example: anonymous
+                flag:
+                  type: string
+                  example: cat10flag07txt06htb
+      responses:
+        '201':
+          description: Account created successfully
+        '401':
+          description: Unauthorized (Invalid credentials)
+        '403':
+          description: Forbidden (Invalid flag)
+        '405':
+          description: Method not allowed
+        '409':
+          description: Conflict (User already exists)
+        '500':
+          description: Server Error
